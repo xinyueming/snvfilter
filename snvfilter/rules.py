@@ -24,8 +24,9 @@ class Rules:
         MRD filtering parameters.
     """
 
-    def __init__(self, rules_file=None):
+    def __init__(self, rules_file=None, genome=None):
         raw = _load_rules_yaml(rules_file)
+        self._genome = genome
         self.common = raw.get("common", {})
         self.somatic = raw.get("somatic", {})
         self.germline = raw.get("germline", {})
@@ -55,8 +56,9 @@ class Rules:
 
     @property
     def tert_positions(self):
-        """TERT hotspot positions."""
-        return self.common.get("tert_hotspot", {}).get("positions", [])
+        """TERT hotspot positions (genome-dependent)."""
+        key = "hg38_positions" if self._genome == "hg38" else "hg19_positions"
+        return self.common.get("tert_hotspot", {}).get(key, [])
 
     @property
     def large_indel_except_genes(self):

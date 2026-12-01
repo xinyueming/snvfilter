@@ -51,10 +51,14 @@ common:
   # 规则六：TERT 基因特定突变
   tert_hotspot:
     enabled: true
-    positions:
+    hg19_positions:
       - chr5_1295228
       - chr5_1295250
       - chr5_1295161
+    hg38_positions:
+      - chr5_1295046
+      - chr5_1295113
+      - chr5_1295135
 
   # 规则七：大片段 indel 过滤
   large_indel_filter:

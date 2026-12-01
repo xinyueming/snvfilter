@@ -113,7 +113,7 @@ def run_filtering(args):
     cli_dict = {k: v for k, v in vars(args).items() if v is not None}
     config = load_config(config_file=args.config, cli_args=cli_dict, genome=args.genome)
 
-    rules = Rules(rules_file=args.rules)
+    rules = Rules(rules_file=args.rules, genome=args.genome)
 
     # Extract config values (CLI overrides already merged)
     inp = config.get("input", {})
