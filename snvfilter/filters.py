@@ -283,6 +283,8 @@ class VariantRow:
                 self.new_gene = self.gene
         else:
             self.new_gene = self.gene
+        if self.new_gene == ".":
+            self.new_gene = self.gene
         if self.gene in self.gene_alias_dict:
             self.new_gene = self.gene_alias_dict.get(self.gene)
         
