@@ -70,6 +70,7 @@ def build_parser():
 
     # Flags
     parser.add_argument("-d", "--debug", action="store_true", default=None, help="Debug mode")
+    parser.add_argument("-norm", "--normalize", action="store_true", help="Normalize del/dup/ins Pos/Ref/Alt")
 
     # Sub-commands
     sub = parser.add_subparsers(dest="command")
@@ -202,6 +203,7 @@ def run_filtering(args):
         "is_brca": is_brca,
         "is_lynch": is_lynch,
         "is_105": is_105,
+        "normalize": args.normalize,
     }
 
     with open(annovar_vcf) as fh, \

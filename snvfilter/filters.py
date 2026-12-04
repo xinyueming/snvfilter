@@ -34,6 +34,7 @@ class VariantRow:
         self.rules = rules
         self._ctx = ctx
         self._skip_gene_filter = skip_gene_filter
+        self._normalize = ctx.get("normalize", False)
 
         # context
         self.product_gene = ctx.get("product_gene", "")
@@ -430,22 +431,40 @@ class VariantRow:
     # ---- normalized allele (Pos/Ref/Alt standardization) ---------------------
 
     @property
+    def _is_delins(self):
+        """检测 delins 类型：Ref 和 Alt 都 >1 且 Alt 不含 '>'。"""
+        return len(self.arr[3]) > 1 and len(self.arr[4]) > 1 and ">" not in self.arr[4]
+
+    @property
+    def _should_normalize(self):
+        """delins 始终标准化；其他类型需 -norm 触发。"""
+        return self._is_delins or self._normalize
+
+    @property
     def norm_pos(self):
+        if not self._should_normalize:
+            return int(self.arr[1])
         pos, _ref, _alt = normalize_allele(int(self.arr[1]), self.arr[3], self.arr[4])
         return pos
 
     @property
     def norm_ref(self):
+        if not self._should_normalize:
+            return self.arr[3]
         _pos, ref, _alt = normalize_allele(int(self.arr[1]), self.arr[3], self.arr[4])
         return ref
 
     @property
     def norm_alt(self):
+        if not self._should_normalize:
+            return self.arr[4]
         _pos, _ref, alt = normalize_allele(int(self.arr[1]), self.arr[3], self.arr[4])
         return alt
 
     @property
     def norm_end_pos(self):
+        if not self._should_normalize:
+            return self.end_pos
         if self.norm_ref == "-":
             return self.norm_pos + 1
         return self.norm_pos + len(self.norm_ref) - 1
