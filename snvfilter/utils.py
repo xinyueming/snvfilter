@@ -253,12 +253,12 @@ def tr_content_to_anno_dict(content):
     header = all_row[0].split("\t")
     for row in all_row[1:]:
         row = row.split("\t")
-        if row[2] == ".":
-            key = tuple(row[:2] + row[3:5])
-        else:
-            tx_key = _extract_tx_and_c(row[2])
-            key = tx_key if tx_key else tuple(row[:2] + row[3:5])
-        anno_dict[key] = row[5:]
+        key1 = tuple([row[0], str(row[1]), row[3], row[4]])
+        key2 = _extract_tx_and_c(row[2])
+        if key1 and key1 != ".":
+            anno_dict[key1] = row[5:]
+        if key2 and key2 != ".":
+            anno_dict[key2] = row[5:]
     return header, anno_dict
 
 

@@ -519,7 +519,7 @@ class VariantRow:
         comment = "\t".join(["."] * 9) + "\n"
         local_freq = 0
         try:
-            key1 = (self.arr[0], self.norm_pos, self.norm_ref, self.norm_alt)
+            key1 = (self.arr[0], str(self.norm_pos), self.norm_ref, self.norm_alt)
             tx_key = _extract_tx_and_c(self.common_aa_change)
             key2 = tx_key if tx_key else key1
             if key2 in anno_db:
