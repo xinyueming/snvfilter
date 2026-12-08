@@ -57,6 +57,12 @@ class VariantRow:
         self.is_brca = ctx.get("is_brca", False)
         self.is_lynch = ctx.get("is_lynch", False)
         self.is_105 = ctx.get("is_105", False)
+        if self.is_brca and self.sample_type == 'blood':
+            self.force_germline = True
+        if self.is_lynch:
+            self.force_germline = True
+        if self.is_105:
+            self.force_germline = True
         self.hrr_panel = "zy.hrr" in (self.product_gene or "")
 
         # parse raw line
